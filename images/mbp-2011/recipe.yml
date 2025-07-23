@@ -1,0 +1,34 @@
+name: kaouki-bazzite-macbookpro2011
+description: Custom Bazzite for 2011 MacBook Pro with Radeon GPU workaround.
+
+base-image: ghcr.io/ublue-os/bazzite
+
+kernel-arguments:
+  remove:
+    - rhgb
+    - quiet
+  append:
+    - amdgpu.dc=0
+    - nomodeset
+
+systemd:
+  enable:
+    - systemd-networkd
+    - systemd-resolved
+
+packages:
+  install:
+    - htop
+    - neofetch
+    - mesa-dri-drivers
+    - xorg-x11-drv-amdgpu
+
+flatpaks:
+  install:
+    - org.mozilla.firefox
+    - org.videolan.VLC
+
+default-flatpaks: true
+
+post-install:
+  - echo "Custom Bazzite image ready for 2011 MacBook Pro."

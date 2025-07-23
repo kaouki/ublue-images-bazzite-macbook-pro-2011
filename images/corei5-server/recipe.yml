@@ -1,0 +1,15 @@
+name: bazzite-core-i5-server
+description: Lightweight Bazzite server image for Core i5-based system
+
+base-image: ghcr.io/ublue-os/bazzite:nvidia
+modules:
+  - type: rpm-ostree
+    install:
+      - cockpit
+      - htop
+      - tmux
+      - tailscale
+  - type: systemd
+    enable:
+      - cockpit.socket
+

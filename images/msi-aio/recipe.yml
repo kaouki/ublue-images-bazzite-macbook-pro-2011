@@ -1,0 +1,14 @@
+name: bazzite-msi-aio
+description: Custom Bazzite for MSI All-in-One PC with Realtek NIC
+
+base-image: ghcr.io/ublue-os/bazzite:stable
+modules:
+  - type: akmods
+    install:
+      - r8168-dkms
+  - type: rpm-ostree
+    install:
+      - xfce4-terminal
+      - vlc
+      - libreoffice
+

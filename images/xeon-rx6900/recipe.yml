@@ -1,0 +1,23 @@
+name: bazzite-xeon-rx6900
+description: Bazzite image optimized for AI development on RX 6900 + Xeon
+
+base-image: ghcr.io/ublue-os/bazzite:edge
+modules:
+  - type: akmods
+    install:
+      - xorg-x11-drv-amdgpu
+      - mesa-va-drivers-freeworld
+  - type: rpm-ostree
+    install:
+      - python3
+      - python3-pip
+      - git
+      - gcc
+      - cmake
+      - neovim
+      - htop
+      - podman
+      - docker
+      - rocm-hip
+      - rocm-opencl
+

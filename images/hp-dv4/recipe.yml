@@ -1,0 +1,15 @@
+name: bazzite-hp-dv4
+description: Optimized lightweight Bazzite image for old HP Pavilion DV4 laptop
+
+base-image: ghcr.io/ublue-os/bazzite:stable
+modules:
+  - type: rpm-ostree
+    install:
+      - xfce4-session
+      - xfce4-terminal
+      - xfce4-panel
+      - lightdm
+  - type: systemd
+    enable:
+      - lightdm.service
+
