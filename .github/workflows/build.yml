@@ -24,7 +24,7 @@ jobs:
           - hp-dv4
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup QEMU (for ublue builder)
         uses: docker/setup-qemu-action@v3
